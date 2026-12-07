@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.1 (2026-12-07)
+
+### Features
+
+- let projects skip Renovate PRs for parent-template dependencies ([postmodern-templates/repo-template#1389](https://github.com/postmodern-templates/repo-template/issues/1389))
+
+### Fixes
+
+- find org packages by name in Docker test cleanup (#79)
+- name the Azure DevOps project by ID in pipeline REST calls ([postmodern-templates/repo-template#1356](https://github.com/postmodern-templates/repo-template/issues/1356))
+- widen the Renovate schedule to the whole of the 1st ([postmodern-templates/repo-template#1358](https://github.com/postmodern-templates/repo-template/issues/1358))
+- put mise's install directory on PATH for Azure Pipelines ([postmodern-templates/repo-template#1359](https://github.com/postmodern-templates/repo-template/issues/1359))
+- configure rumdl for 0.3's list spacing and pre-Knope changelogs ([postmodern-templates/repo-template#1391](https://github.com/postmodern-templates/repo-template/issues/1391))
+
 ## 0.2.0 (2026-11-02)
 
 ### Breaking Changes
