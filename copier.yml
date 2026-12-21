@@ -1256,6 +1256,12 @@ _tasks:
   - command: git add --all
     when: *when_copy_create_repo
 
+  # Marks entrypoint.sh executable, as src/entrypoint.sh in a Standard project and under
+  # template/ in a Template project. A copy made on Windows writes it without the
+  # executable bit, and check-shebang-scripts-are-executable then fails the setup PR.
+  - command: git add --chmod=+x -- "*entrypoint.sh"
+    when: *when_copy_create_repo
+
   # Commits template files
   - command: 'git commit -m "feat: initialize project"'
     when: *when_copy_create_repo

@@ -69,3 +69,15 @@ Checks the rendered content and config agree with each other, per `ANSWER_MATRIX
 | --- | --- |
 | `test_answer_matrix_covers_all_choices` | Every choice of every question appears in some `ANSWER_MATRIX` entry |
 | `test_warn_on_unanswered_required_questions` | Warns about a question with no default that no entry answers |
+
+## `tests/test_docker.py`
+
+Checks the Docker files this template adds to its projects.
+
+| Test | Checks |
+| --- | --- |
+| `test_release_dispatches_docker_image` | A Standard GitHub project's release workflow dispatches the Docker release image workflow, with `actions: write` |
+| `test_docker_tasks_pass_only_known_flags` | A Template project's Docker integration-test tasks pass only flags the script accepts |
+| `test_dockerfile_makes_entrypoint_executable` | The Dockerfile sets `entrypoint.sh`'s mode, which a copy made on Windows drops |
+| `test_first_commit_marks_entrypoint_executable` | A first copy's commit stages every `entrypoint.sh` as executable, in a Standard project and in a Template project's `template/`, with `core.filemode` off as on Windows |
+| `test_attestation_skips_private_repos` | The Docker workflows skip build attestation in a private repo |
