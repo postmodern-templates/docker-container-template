@@ -1,10 +1,13 @@
 """Checks the Docker workflows this template adds to its Standard GitHub projects."""
 
 import re
+import shutil
+import subprocess  # noqa: S404
 import tomllib
 from pathlib import Path
 
 import pytest
+import yaml
 from conftest import RENDERABLE_ANSWERS, _render
 
 STANDARD_GITHUB_ANSWERS = [
@@ -64,6 +67,65 @@ def test_dockerfile_makes_entrypoint_executable(
     _render(template_source, dest, answers)
     dockerfile = (dest / "src" / "Dockerfile").read_text(encoding="utf-8")
     assert "COPY --chmod=755 entrypoint.sh" in dockerfile  # noqa: S101
+
+
+# One of each project type, as far as this template has them: a leaf template has no
+# Template entries.
+@pytest.mark.parametrize(
+    "answers",
+    [*STANDARD_GITHUB_ANSWERS[:1], *TEMPLATE_ANSWERS[:1]],
+    ids=lambda a: a["id"],
+)
+def test_first_commit_marks_entrypoint_executable(
+    template_source, tmp_path: Path, answers
+):
+    """A first copy's commit has to stage every entrypoint.sh as executable.
+
+    A copy made on Windows writes the file without the executable bit, so `git add
+    --all` alone stages it as 100644 and check-shebang-scripts-are-executable fails the
+    setup PR. This runs copier.yml's tasks from `git add --all` up to the commit on a
+    render with core.filemode off, as on Windows. The file is a Standard project's
+    src/entrypoint.sh or a Template project's copy under template/.
+    """
+    commands = [
+        task["command"] if isinstance(task, dict) else task
+        for task in yaml.safe_load(
+            (template_source / "copier.yml").read_text(encoding="utf-8")
+        )["_tasks"]
+    ]
+    start = commands.index("git add --all")
+    end = next(
+        i
+        for i, c in enumerate(commands)
+        if isinstance(c, str) and c.startswith("git commit")
+    )
+    dest = tmp_path / "out"
+    _render(template_source, dest, answers)
+    if answers.get("project_type") == "Template":
+        # The render skips tasks, so this stands in for copy-template-files, which
+        # runs before `git add --all`.
+        shutil.copytree(
+            template_source / "template", dest / "template", dirs_exist_ok=True
+        )
+    git = ["git", "-c", "core.filemode=false"]
+    subprocess.run([*git, "init", "-q"], cwd=dest, check=True)  # noqa: S603, S607
+    for command in commands[start:end]:
+        subprocess.run(  # noqa: S602
+            command.replace("git ", " ".join(git) + " ", 1),
+            shell=True,
+            cwd=dest,
+            check=True,
+        )
+    staged = subprocess.run(  # noqa: S603
+        [*git, "ls-files", "-s", "--", "*entrypoint.sh"],  # noqa: S607
+        cwd=dest,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.splitlines()
+    assert staged  # noqa: S101
+    for line in staged:
+        assert line.startswith("100755 "), line  # noqa: S101
 
 
 @pytest.mark.parametrize("answers", STANDARD_GITHUB_ANSWERS, ids=lambda a: a["id"])
