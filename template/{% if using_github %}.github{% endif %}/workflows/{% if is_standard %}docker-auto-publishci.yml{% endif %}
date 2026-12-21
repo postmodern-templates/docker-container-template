@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths: ["src/**"]
 
+# Runs for main queue rather than cancel, so no image push stops halfway.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}

@@ -11,6 +11,11 @@ on:
         required: true
         type: string
 
+# One run per release tag, never cancelled, so every release's image is pushed.
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.tag }}
+  cancel-in-progress: false
+
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
