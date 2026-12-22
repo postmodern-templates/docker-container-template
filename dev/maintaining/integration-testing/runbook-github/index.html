@@ -1771,21 +1771,20 @@ build attestations; and the release image runs as non-root by default, runs hard
 <ul class="task-list">
 <li class="task-list-item">
 <p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Confirm the Docker daemon is running; this prints a <code>Server</code> section:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>docker<span class="w"> </span>version
+<div class="language-sh highlight"><span class="filename">In any directory</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>docker<span class="w"> </span>version
 </span></code></pre></div>
 </li>
 <li class="task-list-item">
 <p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Start the run:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nb">cd</span><span class="w"> </span>&lt;template-repo-path&gt;
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>mise<span class="w"> </span>run<span class="w"> </span>integration-test-docker
+<div class="language-sh highlight"><span class="filename">In this template&#x27;s clone</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>mise<span class="w"> </span>run<span class="w"> </span>integration-test-docker
 </span></code></pre></div>
 <p>To create the repo under another user or organization you can create repos in, add
 <code>--owner &lt;user-or-org&gt;</code>.</p>
 </li>
 <li class="task-list-item">
 <p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> When it finishes, its summary says "all checks passed". If a check failed, find out why in
-  <code>&lt;template-repo-path&gt;/.cache/integration-test/&lt;timestamp&gt;-docker/</code>, fix the cause, clean up
-  (see <a href="#cleaning-up">Cleaning Up</a>), and start again.</p>
+  this template's clone, under <code>.cache/integration-test/&lt;timestamp&gt;-docker/</code>, fix the cause,
+  clean up (see <a href="#cleaning-up">Cleaning Up</a>), and start again.</p>
 </li>
 </ul>
 <h2 id="cleaning-up">Cleaning Up<a class="headerlink" href="#cleaning-up" title="Permanent link">&para;</a></h2>
@@ -1800,8 +1799,7 @@ including any left by a run that stopped partway. If the run used <code>--owner<
 </li>
 <li class="task-list-item">
 <p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Delete the Docker repo and its package, and confirm when it asks:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nb">cd</span><span class="w"> </span>&lt;template-repo-path&gt;
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>mise<span class="w"> </span>run<span class="w"> </span>integration-test-docker-cleanup
+<div class="language-sh highlight"><span class="filename">In this template&#x27;s clone</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>mise<span class="w"> </span>run<span class="w"> </span>integration-test-docker-cleanup
 </span></code></pre></div>
 <p>If the run used <code>--owner</code>, add the same <code>--owner &lt;user-or-org&gt;</code> here.</p>
 </li>
