@@ -124,14 +124,13 @@ build attestations; and the release image runs as non-root by default, runs hard
 
 - [ ] Confirm the Docker daemon is running; this prints a `Server` section:
 
-    ```sh
+    ```sh title="In any directory"
     docker version
     ```
 
 - [ ] Start the run:
 
-    ```sh
-    cd <template-repo-path>
+    ```sh title="In this template's clone"
     mise run integration-test-docker
     ```
 
@@ -139,8 +138,8 @@ build attestations; and the release image runs as non-root by default, runs hard
     `--owner <user-or-org>`.
 
 - [ ] When it finishes, its summary says "all checks passed". If a check failed, find out why in
-  `<template-repo-path>/.cache/integration-test/<timestamp>-docker/`, fix the cause, clean up
-  (see [Cleaning Up](#cleaning-up)), and start again.
+  this template's clone, under `.cache/integration-test/<timestamp>-docker/`, fix the cause,
+  clean up (see [Cleaning Up](#cleaning-up)), and start again.
 
 ## Cleaning Up
 
@@ -156,8 +155,7 @@ build attestations; and the release image runs as non-root by default, runs hard
 
 - [ ] Delete the Docker repo and its package, and confirm when it asks:
 
-    ```sh
-    cd <template-repo-path>
+    ```sh title="In this template's clone"
     mise run integration-test-docker-cleanup
     ```
 
