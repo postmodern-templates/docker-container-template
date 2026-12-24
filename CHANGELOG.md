@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.2 (2026-12-24)
+
+### Fixes
+
+- retry gh and az calls that fail with a transient error ([postmodern-templates/repo-template#1526](https://github.com/postmodern-templates/repo-template/issues/1526))
+- requeue PR Validation when a merge to main expires its result ([postmodern-templates/repo-template#1528](https://github.com/postmodern-templates/repo-template/issues/1528))
+- let the Key Vault integration test pass a descendant's answers ([postmodern-templates/repo-template#1529](https://github.com/postmodern-templates/repo-template/issues/1529))
+
 ## 0.2.1 (2026-12-22)
 
 ### Features
